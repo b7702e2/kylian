@@ -1,6 +1,6 @@
-# Flag Quest
+# Dr Kylian Presents Fun with Flags
 
-A standalone flag game for kids. Plain HTML, CSS and JS: no build step, no dependencies, no network needed.
+A standalone flag game for kids, a tribute to The Big Bang Theory. Plain HTML, CSS and JS: no build step, no dependencies, no network needed.
 
 ## Run
 Open `index.html` in a browser. To host it, serve the repo root (for example with GitHub Pages).
