@@ -19,7 +19,13 @@ Pick a flag set, a level and the number of questions, then press Start.
 - `js/games/`: one file per game mode. Register new modes in `js/app.js`.
 
 ## Credits and licenses
+- **This project's code and data:** MIT license, see `LICENSE`. The flags and population figures are not covered by it (see below).
 - **Country flags:** [flag-icons](https://github.com/lipis/flag-icons) by Panayiotis Lipiridis, MIT license. See `flags/LICENSE-flag-icons.txt`.
-- **Sub-region flags:** [region-flags](https://github.com/google/region-flags) by Google. The flags were downloaded from Wikipedia and are public domain or otherwise exempt from copyright, as listed in `flags/regions/LICENSE-region-flags.txt`. The two US flags sourced from Wikimedia Commons (South Dakota and Utah) are tagged public domain on their Commons pages.
-- **Population figures:** 2023 total population from the [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL) (indicator SP.POP.TOTL), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Sub-region flags:** [region-flags](https://github.com/google/region-flags) by Google. The flags were downloaded from Wikipedia and are public domain or otherwise exempt from copyright, as listed in `flags/regions/LICENSE-region-flags.txt`. Two US flags came from Wikimedia Commons and are tagged public domain on their pages: [South Dakota](https://commons.wikimedia.org/wiki/File:Flag_of_South_Dakota.svg) and [Utah](https://commons.wikimedia.org/wiki/File:Flag_of_Utah.svg).
+- **Region names and ISO 3166-2 codes:** taken from the ISO 3166-2 data tables in the region-flags repo, which come from the [ISO online browsing platform](https://www.iso.org/obp/ui/#search).
+- **Country codes:** ISO 3166-1 alpha-2 codes, from the [ISO online browsing platform](https://www.iso.org/obp/ui/#search). Country names are common English short names.
+- **Population figures:** 2023 total population from the [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL) (indicator SP.POP.TOTL), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Four entries have no figure in that data and are left empty.
 - **Emblem tags, difficulty ratings and game code:** written for this project.
+
+## Disclaimer
+This is an unofficial fan project. It is not affiliated with or endorsed by The Big Bang Theory, its creators or its owners.
