@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flag Quest</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="screen-menu" class="screen">
+      <h1>Flag Quest</h1>
+      <p class="sub">How many flags do you know?</p>
+
+      <div class="card">
+        <div class="row">
+          <span class="label">Game</span>
+          <button class="chip active" data-source="countries">Countries</button>
+          <button class="chip" data-source="regions">US, Canada &amp; UK regions</button>
+          <button class="chip" data-source="odd">Odd flag</button>
+        </div>
+        <div class="row" id="level-row">
+          <span class="label">Level</span>
+          <button class="chip active" data-level="1">Easy</button>
+          <button class="chip" data-level="2">Medium</button>
+          <button class="chip" data-level="3">Hard</button>
+        </div>
+        <div class="row">
+          <label class="label" for="count">Questions</label>
+          <input type="number" id="count" min="1" value="10" inputmode="numeric">
+          <span id="cap-hint"></span>
+        </div>
+      </div>
+
+      <button class="btn primary" id="start">Start!</button>
+    </section>
+
+    <section id="screen-game" class="screen hidden"></section>
+  </main>
+
+  <!-- Plain scripts (no ES modules) so the game also works when opened from file:// -->
+  <script src="data/countries.js"></script>
+  <script src="data/regions.js"></script>
+  <script src="data/flag-svgs.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/games/quiz.js"></script>
+  <script src="js/games/odd-flag.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
