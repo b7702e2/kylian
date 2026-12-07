@@ -71,4 +71,6 @@
   }
 
   document.getElementById("start").addEventListener("click", launch);
+  document.getElementById("learn").addEventListener("click", () =>
+    LearningMode.start(() => UI.show("screen-menu")));
 })();

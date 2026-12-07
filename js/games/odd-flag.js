@@ -33,11 +33,47 @@ const OddFlagGame = {
     // Canonical text of every real flag, so a fake that happens to equal a real flag is rejected.
     this.canonical = new Set(this.items.map(item => this.canon(FLAG_SVG[item.code])));
     this.flipsAvailable = true; // turns false if the browser blocks the pixel check needed for flips
+    this.canvasOk = true; // turns false if the browser blocks all pixel checks
+    this.signatures = new Map(); // code -> small pixel grid of each real flag
     this.lastKind = null;
     this.index = 0;
     this.score = 0;
     this.urls = [];
-    this.render();
+    this.prepare().then(() => this.render());
+  },
+
+  // Pixel grid of every real flag, so a fake that looks like another real flag can be rejected.
+  async prepare() {
+    for (const item of this.items) {
+      const grid = await this.raster(FLAG_SVG[item.code]);
+      if (!grid) { this.canvasOk = false; return; }
+      this.signatures.set(item.code, grid);
+    }
+  },
+
+  // Small pixel grid of an SVG, or null if the browser blocks reading it.
+  async raster(svgText) {
+    try {
+      const img = await this.loadImage(svgText);
+      const W = 32, H = 24;
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, W, H);
+      return ctx.getImageData(0, 0, W, H).data;
+    } catch (e) {
+      return null;
+    }
+  },
+
+  // True if two pixel grids look the same to a child (average color difference per pixel is small).
+  sameLook(a, b) {
+    let diff = 0;
+    for (let i = 0; i < a.length; i += 4) {
+      diff += Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]);
+    }
+    return diff / (a.length / 4) < 24;
   },
 
   canon(svgText) {
@@ -59,6 +95,13 @@ const OddFlagGame = {
         if (same === null) { this.flipsAvailable = false; continue; }
         if (same) continue;
       }
+      // Text can differ while the picture is the same as another flag (e.g. a color swap that gives a real flag).
+      // Compare the rendered picture against every real flag.
+      if (this.canvasOk) {
+        const grid = await this.raster(svg);
+        if (!grid) { this.canvasOk = false; continue; }
+        if ([...this.signatures.values()].some(other => this.sameLook(grid, other))) continue;
+      }
       this.lastKind = kind;
       return { svg, kind, detail };
     }
@@ -66,8 +109,10 @@ const OddFlagGame = {
   },
 
   // Random tactic, never the same one twice in a row, so the variety stays high.
+  // If the browser blocks the pixel checks, only the two tactics that can never make another real flag are used.
   pickKind() {
-    const options = this.MUTATIONS.filter(k =>
+    const allowed = this.canvasOk ? this.MUTATIONS : ["stretch", "shade"];
+    const options = allowed.filter(k =>
       k !== this.lastKind && (this.flipsAvailable || !this.REFLECTIONS.includes(k)));
     return Data.shuffle(options)[0];
   },

@@ -1,6 +1,6 @@
-# Dr Kylian Presents Fun with Flags
+# Flag Quest
 
-A standalone flag game for kids, a tribute to The Big Bang Theory. Plain HTML, CSS and JS: no build step, no dependencies, no network needed.
+A standalone flag game for kids. Plain HTML, CSS and JS: no build step, no dependencies, no network needed.
 
 ## Run
 Open `index.html` in a browser. To host it, serve the repo root (for example with GitHub Pages).
@@ -26,6 +26,3 @@ Pick a flag set, a level and the number of questions, then press Start.
 - **Country codes:** ISO 3166-1 alpha-2 codes, from the [ISO online browsing platform](https://www.iso.org/obp/ui/#search). Country names are common English short names.
 - **Population figures:** 2023 total population from the [World Bank](https://data.worldbank.org/indicator/SP.POP.TOTL) (indicator SP.POP.TOTL), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Four entries have no figure in that data and are left empty.
 - **Emblem tags, difficulty ratings and game code:** written for this project.
-
-## Disclaimer
-This is an unofficial fan project. It is not affiliated with or endorsed by The Big Bang Theory, its creators or its owners.
