@@ -1,15 +1,9 @@
 # Flag Quest
 
-A standalone flag game for kids. Plain HTML, CSS and JS: no build step, no dependencies, no network needed.
+A standalone flag game in your browser. Plain HTML, CSS and JS: no build step, no dependencies, no network needed.
 
 ## Run
 Open `index.html` in a browser. To host it, serve the repo root (for example with GitHub Pages).
-
-## Game modes
-- **Countries:** flags of the world (199 countries and territories).
-- **US, Canada & UK regions:** US states and DC, Canadian provinces and territories, and the nations of the UK (68 flags).
-
-Pick a flag set, a level and the number of questions, then press Start.
 
 ## Structure
 - `data/countries.js`: the country inventory (code, name, difficulty, population).
